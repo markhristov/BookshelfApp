@@ -5,24 +5,28 @@ import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFact
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import retrofit2.Retrofit
-import kotlin.jvm.java
 
 interface AppContainer {
-    val amphibiansRepository: BooksRepository
+    val booksRepository: BooksRepository
 }
 
 class DefaultAppContainer : AppContainer {
+    private val baseUrl = "https://www.googleapis.com/books/v1/"
 
-    private val baseUrl = "https://www.googleapis.com/books/v1/volumes"
+    private val json = Json {
+        ignoreUnknownKeys = true
+    }
+
     private val retrofit: Retrofit = Retrofit.Builder()
-        .addConverterFactory(Json.asConverterFactory("application/json".toMediaType()))
+        .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .baseUrl(baseUrl)
         .build()
+
     private val retrofitService: BooksApiService by lazy {
         retrofit.create(BooksApiService::class.java)
     }
 
-    override val amphibiansRepository: BooksRepository by lazy {
+    override val booksRepository: BooksRepository by lazy {
         NetworkBooksRepository(retrofitService)
     }
 }

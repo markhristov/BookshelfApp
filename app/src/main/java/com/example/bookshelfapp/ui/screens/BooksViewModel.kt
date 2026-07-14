@@ -27,14 +27,14 @@ class BooksViewModel(private val booksRepository: BooksRepository) : ViewModel()
         private set
 
     init {
-        getBooks()
+        getBooks("fantasy")
     }
-    fun getBooks() {
+    fun getBooks(query: String = "book") {
 
         viewModelScope.launch {
             booksUiState = BooksUiState.Loading
             booksUiState = try {
-                BooksUiState.Success(booksRepository.getBooks())
+                BooksUiState.Success(booksRepository.getBooks(query = query))
             } catch (e: IOException) {
                 BooksUiState.Error
             } catch (e: HttpException) {
@@ -47,7 +47,7 @@ class BooksViewModel(private val booksRepository: BooksRepository) : ViewModel()
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val application = (this[APPLICATION_KEY] as BooksApplication)
-                val booksRepository = application.container.amphibiansRepository
+                val booksRepository = application.container.booksRepository
                 BooksViewModel(booksRepository = booksRepository)
             }
         }

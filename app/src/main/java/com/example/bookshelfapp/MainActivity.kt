@@ -10,7 +10,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.bookshelfapp.ui.BooksApp
-import com.example.bookshelfapp.ui.BooksViewModel
 import com.example.bookshelfapp.ui.screens.HomeScreen
 import com.example.bookshelfapp.ui.theme.BookshelfAppTheme
 

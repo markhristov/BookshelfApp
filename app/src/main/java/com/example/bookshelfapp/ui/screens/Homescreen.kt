@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -21,19 +22,23 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.bookshelfapp.R
 import com.example.bookshelfapp.model.Book
+import com.example.bookshelfapp.ui.theme.BookshelfAppTheme
 
 @Composable
-fun HomeScreen(booksUiState: BooksUiState, retryAction: () -> Unit, modifier: Modifier = Modifier) {
+fun HomeScreen(booksUiState: BooksUiState,
+               retryAction: () -> Unit,
+               modifier: Modifier = Modifier) {
 
     when (booksUiState) {
-        is BooksUiState.Loading -> LoadingScreen()
-        is BooksUiState.Success -> BooksGridScreen(booksUiState.photos)
-        is BooksUiState.Error -> ErrorScreen(retryAction)
+        is BooksUiState.Loading -> LoadingScreen(modifier.fillMaxSize())
+        is BooksUiState.Success -> BooksGridScreen(booksUiState.photos, modifier)
+        is BooksUiState.Error -> ErrorScreen(retryAction, modifier.fillMaxSize())
     }
 }
 
@@ -77,8 +82,7 @@ fun BooksGridScreen(
     ) {
         items(items = books, key = { book -> book.id }) { book ->
             BooksCard(
-                book = book,
-                modifier = Modifier
+                book = book, modifier = Modifier
                     .padding(4.dp)
                     .fillMaxWidth()
 
@@ -90,18 +94,42 @@ fun BooksGridScreen(
 
 @Composable
 fun BooksCard(book: Book, modifier: Modifier) {
-   Card(modifier = modifier) {
+    Card(modifier = modifier) {
 
-    AsyncImage(
-        model= ImageRequest.Builder(context = LocalContext.current)
-            .data(book.thumbnailUrl)
-            .crossfade(true)
-            .build(),
-        contentDescription = null,
-        error = painterResource(R.drawable.ic_broken_image),
-        placeholder = painterResource(R.drawable.loading_img),
-        contentScale = ContentScale.Crop,
-        modifier = modifier
-    )
-   }
+        AsyncImage(
+            model = ImageRequest.Builder(context = LocalContext.current).data(book.thumbnailUrl)
+                .crossfade(true).build(),
+            contentDescription = null,
+            error = painterResource(R.drawable.ic_broken_image),
+            placeholder = painterResource(R.drawable.loading_img),
+            contentScale = ContentScale.Crop,
+            modifier = modifier
+        )
+    }
+}
+
+
+@Preview(showBackground = true)
+@Composable
+fun LoadingScreenPreview() {
+    BookshelfAppTheme {
+        LoadingScreen()
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ErrorScreenPreview() {
+    BookshelfAppTheme {
+        ErrorScreen({})
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun PhotosGridScreenPreview() {
+    BookshelfAppTheme {
+        val mockData = List(10) { Book("$it", "") }
+        BooksGridScreen(mockData)
+    }
 }
