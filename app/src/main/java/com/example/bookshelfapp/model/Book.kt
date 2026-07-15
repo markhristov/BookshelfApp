@@ -2,13 +2,14 @@ package com.example.bookshelfapp.model
 
 import kotlinx.serialization.Serializable
 
-@Serializable
-data class BooksResponse(
-    val items: List<BookID>
-)
 data class Book(
     val id: String,
     val thumbnailUrl: String,
+)
+
+@Serializable
+data class BooksResponse(
+    val items: List<BookID> = emptyList()
 )
 
 @Serializable
@@ -24,9 +25,10 @@ data class VolumeResponse(
 
 @Serializable
 data class VolumeInfo(
-    val imageLinks: ImageLinks
+    val imageLinks: ImageLinks? = null
 )
+
 @Serializable
 data class ImageLinks(
-    val thumbnail: String
+    val thumbnail: String? = null
 )

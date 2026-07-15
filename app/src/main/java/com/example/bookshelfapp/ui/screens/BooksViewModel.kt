@@ -1,5 +1,6 @@
 package com.example.bookshelfapp.ui.screens
 
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -17,7 +18,7 @@ import retrofit2.HttpException
 import java.io.IOException
 
 sealed interface BooksUiState {
-    data class Success(val photos: List<Book>) : BooksUiState
+    data class Success(val books: List<Book>) : BooksUiState
     object Error : BooksUiState
     object Loading : BooksUiState
 }
@@ -29,8 +30,7 @@ class BooksViewModel(private val booksRepository: BooksRepository) : ViewModel()
     init {
         getBooks("fantasy")
     }
-    fun getBooks(query: String = "book") {
-
+    fun getBooks(query: String = "fantasy") {
         viewModelScope.launch {
             booksUiState = BooksUiState.Loading
             booksUiState = try {

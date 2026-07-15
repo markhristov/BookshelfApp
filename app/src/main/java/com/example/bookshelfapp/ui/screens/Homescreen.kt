@@ -1,5 +1,6 @@
 package com.example.bookshelfapp.ui.screens
 
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
@@ -31,13 +31,15 @@ import com.example.bookshelfapp.model.Book
 import com.example.bookshelfapp.ui.theme.BookshelfAppTheme
 
 @Composable
-fun HomeScreen(booksUiState: BooksUiState,
-               retryAction: () -> Unit,
-               modifier: Modifier = Modifier) {
-
+fun HomeScreen(
+    booksUiState: BooksUiState,
+    retryAction: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Log.d("HomeScreen", "booksUiState: $booksUiState")
     when (booksUiState) {
         is BooksUiState.Loading -> LoadingScreen(modifier.fillMaxSize())
-        is BooksUiState.Success -> BooksGridScreen(booksUiState.photos, modifier)
+        is BooksUiState.Success -> BooksGridScreen(booksUiState.books, modifier)
         is BooksUiState.Error -> ErrorScreen(retryAction, modifier.fillMaxSize())
     }
 }

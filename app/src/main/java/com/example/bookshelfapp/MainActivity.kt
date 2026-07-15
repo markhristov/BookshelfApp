@@ -8,9 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.bookshelfapp.ui.BooksApp
-import com.example.bookshelfapp.ui.screens.HomeScreen
 import com.example.bookshelfapp.ui.theme.BookshelfAppTheme
 
 class MainActivity : ComponentActivity() {

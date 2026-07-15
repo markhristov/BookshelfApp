@@ -1,12 +1,10 @@
 package com.example.bookshelfapp.ui
 
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
@@ -25,7 +23,8 @@ fun BooksApp() {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = { BooksTopAppBar(scrollBehavior = scrollBehavior) }) {
 
-        val booksViewModel: BooksViewModel = viewModel(factory = BooksViewModel.Factory)
+        val booksViewModel: BooksViewModel =
+            viewModel(factory = BooksViewModel.Factory)
 
         HomeScreen(
             booksUiState = booksViewModel.booksUiState,
@@ -39,7 +38,8 @@ fun BooksApp() {
 @Composable
 fun BooksTopAppBar(scrollBehavior: TopAppBarScrollBehavior, modifier: Modifier = Modifier) {
     CenterAlignedTopAppBar(
-        scrollBehavior = scrollBehavior, title = {
+        scrollBehavior = scrollBehavior,
+        title = {
             Text(
                 text = "Bookshelf",
                 style = MaterialTheme.typography.headlineSmall,
