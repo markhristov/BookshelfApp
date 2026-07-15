@@ -1,6 +1,5 @@
 package com.example.bookshelfapp.ui.screens
 
-import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -30,14 +29,15 @@ class BooksViewModel(private val booksRepository: BooksRepository) : ViewModel()
     init {
         getBooks("fantasy")
     }
+
     fun getBooks(query: String = "fantasy") {
         viewModelScope.launch {
             booksUiState = BooksUiState.Loading
             booksUiState = try {
                 BooksUiState.Success(booksRepository.getBooks(query = query))
-            } catch (e: IOException) {
+            } catch (_: IOException) {
                 BooksUiState.Error
-            } catch (e: HttpException) {
+            } catch (_: HttpException) {
                 BooksUiState.Error
             }
         }

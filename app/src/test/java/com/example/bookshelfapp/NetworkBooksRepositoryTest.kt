@@ -15,6 +15,7 @@ class NetworkBooksRepositoryTest {
             val repository = NetworkBooksRepository(
                 booksApiService = FakeBooksApiService()
             )
-            assertEquals(FakeDataSource.books, repository.getBooks("fantasy"))
+            assertEquals(FakeDataSource.books,
+                repository.getBooks("fantasy"))
         }
 }

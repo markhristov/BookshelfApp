@@ -15,13 +15,9 @@ class NetworkBooksRepository(
     private val booksApiService: BooksApiService
 ) : BooksRepository {
     override suspend fun getBooks(query: String): List<Book> {
-        Log.d("BooksApp", "getBooks: $query")
         return try {
             val bookIDs = booksApiService.getBookIDs(query)
-            Log.d("BooksApp", bookIDs.toString())
-
             bookIDs.items.mapNotNull { id ->
-                Log.d("BooksApp", "Fetching volume: ${id.id}")
                 try {
                     val volume = booksApiService.getBookThumbnails(id.id)
                     val thumbnailUrl = volume.volumeInfo.imageLinks
